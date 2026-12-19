@@ -319,8 +319,6 @@ export default function Home() {
     type: 'success',
     message: ''
   });
-  const [heroHidden, setHeroHidden] = useState(false);
-  const heroRef = useRef<HTMLElement>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -387,53 +385,19 @@ export default function Home() {
   };
 
   const scrollToTop = () => {
-    setHeroHidden(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Reset scroll to top on page load
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
-
-  // Slide hero upward as user scrolls — no transparency blending with content
-  useEffect(() => {
-    let prevHidden = false;
-
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const vh = window.innerHeight;
-
-      if (heroRef.current) {
-        // Slide hero up 1:1 with scroll — fully opaque the entire way
-        heroRef.current.style.transform = `translateY(-${scrollY}px)`;
-        heroRef.current.style.opacity = '1';
-      }
-
-      const shouldBeHidden = scrollY >= vh;
-      if (shouldBeHidden !== prevHidden) {
-        prevHidden = shouldBeHidden;
-        setHeroHidden(shouldBeHidden);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const closeMobileMenu = () => document.getElementById('mobile-menu')?.classList.add('hidden');
 
   return (
     <div className="min-h-screen bg-white">
       <ServiceSchema />
 
-      {/* Sticky Navigation Bar - Always present, fades in after hero */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        heroHidden
-          ? 'bg-white/80 backdrop-blur-xl border-b border-gray-200 shadow-sm opacity-100'
-          : 'bg-transparent border-b border-transparent opacity-0 pointer-events-none'
-      }`}>
-          <div className="max-w-7xl mx-auto px-6 py-4">
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-200">
+          <div className="max-w-6xl mx-auto px-6 py-4">
             <div className="flex items-center justify-between">
-              {/* Logo/Brand */}
               <button
                 onClick={scrollToTop}
                 className="hover:opacity-70 transition-opacity"
@@ -447,60 +411,29 @@ export default function Home() {
                 />
               </button>
 
-              {/* Navigation Links */}
               <div className="hidden md:flex items-center gap-8">
-                <button
-                  onClick={scrollToTop}
-                  className="text-sm text-gray-600 hover:text-black transition-colors"
-                >
-                  Home
-                </button>
-                <a
-                  href="#apps"
-                  className="text-sm text-gray-600 hover:text-black transition-colors"
-                >
-                  Apps
+                <a href="#apps" className="text-sm text-gray-600 hover:text-black transition-colors">
+                  Work
                 </a>
-                <Link
-                  href="/services/mobile-app-development-for-startups"
-                  className="text-sm text-gray-600 hover:text-black transition-colors"
-                >
+                <Link href="/services/mobile-app-development-for-startups" className="text-sm text-gray-600 hover:text-black transition-colors">
                   Services
                 </Link>
-                <Link
-                  href="/blog"
-                  className="text-sm text-gray-600 hover:text-black transition-colors"
-                >
+                <Link href="/blog" className="text-sm text-gray-600 hover:text-black transition-colors">
                   Blog
                 </Link>
-                <Link
-                  href="/faq"
-                  className="text-sm text-gray-600 hover:text-black transition-colors"
-                >
+                <Link href="/faq" className="text-sm text-gray-600 hover:text-black transition-colors">
                   FAQ
                 </Link>
                 <a
                   href="#contact"
-                  className="text-sm text-gray-600 hover:text-black transition-colors"
+                  className="px-5 py-2.5 bg-black text-white text-sm font-medium rounded-full hover:bg-gray-800 transition-colors"
                 >
-                  Contact
-                </a>
-                <a
-                  href="#contact"
-                  className="px-5 py-2.5 bg-black text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition-colors"
-                >
-                  Get in Touch
+                  Start a project
                 </a>
               </div>
 
-              {/* Mobile Menu Button */}
               <button
-                onClick={() => {
-                  const mobileMenu = document.getElementById('mobile-menu');
-                  if (mobileMenu) {
-                    mobileMenu.classList.toggle('hidden');
-                  }
-                }}
+                onClick={() => document.getElementById('mobile-menu')?.classList.toggle('hidden')}
                 className="md:hidden text-black p-2"
                 aria-label="Toggle menu"
               >
@@ -510,56 +443,26 @@ export default function Home() {
               </button>
             </div>
 
-            {/* Mobile Menu */}
             <div id="mobile-menu" className="hidden md:hidden pt-4 pb-2">
               <div className="flex flex-col gap-3">
-                <button
-                  onClick={() => {
-                    scrollToTop();
-                    document.getElementById('mobile-menu')?.classList.add('hidden');
-                  }}
-                  className="text-sm text-gray-600 hover:text-black transition-colors text-left px-2 py-1"
-                >
-                  Home
-                </button>
-                <a
-                  href="#apps"
-                  onClick={() => document.getElementById('mobile-menu')?.classList.add('hidden')}
-                  className="text-sm text-gray-600 hover:text-black transition-colors px-2 py-1"
-                >
-                  Apps
+                <a href="#apps" onClick={closeMobileMenu} className="text-sm text-gray-600 hover:text-black transition-colors px-2 py-1">
+                  Work
                 </a>
-                <Link
-                  href="/services/mobile-app-development-for-startups"
-                  className="text-sm text-gray-600 hover:text-black transition-colors px-2 py-1"
-                >
+                <Link href="/services/mobile-app-development-for-startups" className="text-sm text-gray-600 hover:text-black transition-colors px-2 py-1">
                   Services
                 </Link>
-                <Link
-                  href="/blog"
-                  className="text-sm text-gray-600 hover:text-black transition-colors px-2 py-1"
-                >
+                <Link href="/blog" className="text-sm text-gray-600 hover:text-black transition-colors px-2 py-1">
                   Blog
                 </Link>
-                <Link
-                  href="/faq"
-                  className="text-sm text-gray-600 hover:text-black transition-colors px-2 py-1"
-                >
+                <Link href="/faq" className="text-sm text-gray-600 hover:text-black transition-colors px-2 py-1">
                   FAQ
                 </Link>
                 <a
                   href="#contact"
-                  onClick={() => document.getElementById('mobile-menu')?.classList.add('hidden')}
-                  className="text-sm text-gray-600 hover:text-black transition-colors px-2 py-1"
+                  onClick={closeMobileMenu}
+                  className="inline-block text-center px-5 py-2.5 bg-black text-white text-sm font-medium rounded-full hover:bg-gray-800 transition-colors mt-2"
                 >
-                  Contact
-                </a>
-                <a
-                  href="#contact"
-                  onClick={() => document.getElementById('mobile-menu')?.classList.add('hidden')}
-                  className="inline-block px-5 py-2.5 bg-black text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition-colors mt-2"
-                >
-                  Get in Touch
+                  Start a project
                 </a>
               </div>
             </div>
@@ -568,166 +471,61 @@ export default function Home() {
 
       {/* Notification Toast */}
       {notification.show && (
-        <div className={`fixed top-28 left-4 right-4 sm:top-32 sm:left-auto sm:right-8 sm:max-w-md z-[60] p-5 rounded-xl shadow-2xl border-2 transform transition-all duration-300 animate-slide-down ${
-          notification.type === 'success'
-            ? 'bg-green-50 border-green-600 text-green-900'
-            : 'bg-red-50 border-red-600 text-red-900'
+        <div className={`fixed top-24 left-4 right-4 sm:left-auto sm:right-8 sm:max-w-md z-[60] p-5 rounded-2xl bg-white border shadow-lg animate-slide-down ${
+          notification.type === 'success' ? 'border-gray-200 text-black' : 'border-red-300 text-red-900'
         }`}>
-          <div className="flex items-start gap-3">
-            <span className="text-3xl flex-shrink-0">
-              {notification.type === 'success' ? '✅' : '❌'}
-            </span>
-            <p className="text-sm sm:text-base leading-relaxed font-medium">{notification.message}</p>
-          </div>
+          <p className="text-sm leading-relaxed">{notification.message}</p>
         </div>
       )}
 
-      {/* Back to Home Button - Appears when hero is hidden */}
-      {heroHidden && (
-        <button
-          onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-[100] w-16 h-16 bg-black text-white rounded-full shadow-2xl hover:scale-110 transition-all duration-300 flex items-center justify-center animate-fade-in border-2 border-white"
-          aria-label="Back to Home"
-          style={{ animation: 'fadeIn 0.3s ease-in' }}
-        >
-          <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-          </svg>
-        </button>
-      )}
-
-      {/* Hero - Bold USP - Isolated Full Screen */}
-      <section ref={heroRef} className={`w-full bg-gradient-to-br from-gray-50 via-white to-blue-50 fixed top-0 left-0 right-0 flex items-center justify-center overflow-hidden h-screen ${
-        heroHidden ? 'pointer-events-none -z-10' : 'z-40'
-      }`} style={{ willChange: 'opacity, transform' }}>
-        <div className="w-full max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="flex flex-col lg:grid lg:grid-cols-[35%_65%] gap-0 items-center">
-
-            {/* Text Content - First on mobile, second on desktop */}
-            <div className="text-left flex lg:justify-center order-1 lg:order-2 w-full mb-12 lg:mb-0">
-              <div className="max-w-2xl">
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-light text-black mb-6 leading-tight tracking-tight">
-                  <span className="whitespace-nowrap">From Idea to App Stores</span><br />
-                  <span className="font-bold">In Weeks</span>
-                </h1>
-
-                {/* Secondary USP */}
-                <p className="text-base sm:text-lg lg:text-xl font-medium text-gray-600 leading-relaxed mb-8">
-                  Fixed Price, Unlimited Revisions Until You Are Satisfied.
-                </p>
-
-                {/* CTA Button */}
-                <a
-                  href="#contact"
-                  className="inline-block px-8 py-4 bg-black text-white text-base font-medium rounded-xl hover:bg-gray-800 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
-                >
-                  Let's Discuss Your App →
-                </a>
-              </div>
-            </div>
-
-            {/* Animated Glass Icons - Second on mobile, first on desktop */}
-            <div className="relative h-64 lg:h-[600px] flex items-center justify-center w-full order-2 lg:order-1 mt-8 lg:mt-0">
-              {/* Floating App Icon 1 - DailyIntentions (Medium) */}
-              <div className="absolute top-8 left-8 lg:top-20 lg:left-10 animate-float" style={{ animationDelay: '0s' }}>
-                <div className="w-16 h-16 lg:w-24 lg:h-24 rounded-2xl lg:rounded-3xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-2xl flex items-center justify-center transform hover:scale-110 transition-transform duration-300">
-                  <Image
-                    src="/icons/DailyIntentions_appIcon_android.png"
-                    alt="DailyIntentions"
-                    width={80}
-                    height={80}
-                    className="rounded-xl lg:rounded-2xl w-14 h-14 lg:w-20 lg:h-20"
-                  />
-                </div>
-              </div>
-
-              {/* Floating App Icon 2 - SpeedDots (Largest) */}
-              <div className="absolute top-6 right-8 lg:top-40 lg:right-16 animate-float" style={{ animationDelay: '1s' }}>
-                <div className="w-20 h-20 lg:w-32 lg:h-32 rounded-2xl lg:rounded-3xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-2xl flex items-center justify-center transform hover:scale-110 transition-transform duration-300">
-                  <Image
-                    src="/icons/SpeedDots logo 1024x1024.png"
-                    alt="SpeedDots"
-                    width={96}
-                    height={96}
-                    className="rounded-xl lg:rounded-2xl w-16 h-16 lg:w-28 lg:h-28"
-                  />
-                </div>
-              </div>
-
-              {/* Floating App Icon 3 - Avid (Large) */}
-              <div className="absolute bottom-8 left-12 lg:bottom-32 lg:left-20 animate-float" style={{ animationDelay: '2s' }}>
-                <div className="w-18 h-18 lg:w-28 lg:h-28 rounded-2xl lg:rounded-3xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-2xl flex items-center justify-center transform hover:scale-110 transition-transform duration-300">
-                  <Image
-                    src="/icons/Avid Icon.png"
-                    alt="Avid"
-                    width={112}
-                    height={112}
-                    className="rounded-xl lg:rounded-2xl w-16 h-16 lg:w-24 lg:h-24"
-                  />
-                </div>
-              </div>
-
-              {/* Floating App Icon 4 - App Store (Small) */}
-              <div className="absolute top-28 left-1/2 -translate-x-1/2 lg:top-60 lg:left-20 lg:translate-x-0 animate-float" style={{ animationDelay: '3s' }}>
-                <div className="w-12 h-12 lg:w-16 lg:h-16 rounded-xl lg:rounded-2xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-2xl flex items-center justify-center transform hover:scale-110 transition-transform duration-300">
-                  <Image
-                    src="/icons/AppleStore-icon.png"
-                    alt="App Store"
-                    width={64}
-                    height={64}
-                    className="rounded-lg lg:rounded-xl w-10 h-10 lg:w-14 lg:h-14"
-                  />
-                </div>
-              </div>
-
-              {/* Floating App Icon 5 - Play Store (Small) */}
-              <div className="absolute bottom-6 right-10 lg:bottom-40 lg:right-20 animate-float" style={{ animationDelay: '4s' }}>
-                <div className="w-12 h-12 lg:w-16 lg:h-16 rounded-xl lg:rounded-2xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-2xl flex items-center justify-center transform hover:scale-110 transition-transform duration-300">
-                  <Image
-                    src="/icons/PlayStore.png"
-                    alt="Play Store"
-                    width={64}
-                    height={64}
-                    className="rounded-lg lg:rounded-xl w-10 h-10 lg:w-14 lg:h-14"
-                  />
-                </div>
-              </div>
-
-              {/* Floating Decorative Orbs */}
-              <div className="absolute top-20 right-1/4 lg:top-10 lg:right-32 w-8 h-8 lg:w-16 lg:h-16 rounded-full bg-gradient-to-br from-blue-400/30 to-purple-400/30 backdrop-blur-xl animate-float-slow" style={{ animationDelay: '0.5s' }}></div>
-              <div className="absolute bottom-20 right-1/3 lg:bottom-20 lg:right-8 w-10 h-10 lg:w-20 lg:h-20 rounded-full bg-gradient-to-br from-pink-400/30 to-orange-400/30 backdrop-blur-xl animate-float-slow" style={{ animationDelay: '1.5s' }}></div>
-              <div className="absolute top-1/2 left-1/3 lg:translate-x-0 lg:left-32 w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-gradient-to-br from-green-400/30 to-teal-400/30 backdrop-blur-xl animate-float-slow" style={{ animationDelay: '2.5s' }}></div>
+      {/* Hero */}
+      <section className="bg-stone-50 border-b border-gray-200">
+        <div className="max-w-6xl mx-auto px-6 pt-20 pb-16 lg:pt-28 lg:pb-24 grid lg:grid-cols-[1fr_1.1fr] gap-14 lg:gap-16 items-center">
+          <div>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-black leading-[1.05] tracking-tight mb-6">
+              We design and build mobile apps for founders.
+            </h1>
+            <p className="text-lg text-gray-600 leading-relaxed mb-10 max-w-md">
+              From first idea to the App Store in 6–8 weeks. Fixed price, with revisions until it&apos;s right.
+            </p>
+            <div className="flex flex-wrap items-center gap-6">
+              <a
+                href="#contact"
+                className="inline-block px-7 py-3.5 bg-black text-white text-sm font-medium rounded-full hover:bg-gray-800 transition-colors"
+              >
+                Start a project
+              </a>
+              <a href="#apps" className="text-sm font-medium text-black underline underline-offset-4 decoration-gray-300 hover:decoration-black transition-colors">
+                See our work
+              </a>
             </div>
           </div>
-        </div>
 
-        {/* Scroll Down Arrow - Fixed at bottom of hero section */}
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-40">
-          <button
-            onClick={() => {
-              window.scrollTo({ top: window.innerHeight + 100, behavior: 'smooth' });
-            }}
-            className="flex flex-col items-center gap-2 text-gray-400 hover:text-black transition-all cursor-pointer group animate-bounce-slow"
-            aria-label="Scroll to portfolio"
-          >
-            <span className="text-sm font-medium uppercase tracking-wider">Scroll</span>
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
+          {/* Real work: one screen from each shipped app */}
+          <div className="grid grid-cols-3 gap-3 sm:gap-4 items-start">
+            {[
+              { src: '/screenshots/avid/1.png', alt: 'Avid goal tracker app screen', offset: 'mt-10' },
+              { src: '/screenshots/SpeedDots/SpeedDots - 1.png', alt: 'SpeedDots game app screen', offset: '' },
+              { src: '/screenshots/DailyIntentions/1.png', alt: 'DailyIntentions app screen', offset: 'mt-10' },
+            ].map((shot) => (
+              <div key={shot.src} className={`${shot.offset} rounded-2xl overflow-hidden border border-gray-200 bg-white`}>
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={1242}
+                  height={2688}
+                  priority
+                  sizes="(min-width: 1024px) 200px, 30vw"
+                  className="w-full h-auto"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Spacer to maintain hero height in document flow */}
-      <div className="h-screen"></div>
-
       {/* Trust Signals Stats Bar */}
-      <section className={`border-y border-gray-200 bg-white ${heroHidden ? 'pt-24 md:pt-28' : 'pt-12'} pb-8`}>
+      <section className={"border-b border-gray-200 bg-white py-10"}>
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-6 gap-6 md:gap-8 text-center items-center">
             <div>
@@ -759,7 +557,7 @@ export default function Home() {
       </section>
 
       {/* User Reviews Section */}
-      <section className={`max-w-full mx-auto ${heroHidden ? 'pt-16' : 'pt-16'} pb-16 bg-gradient-to-b from-gray-50 to-white overflow-hidden`}>
+      <section className={"max-w-full mx-auto pt-16 pb-16 bg-white overflow-hidden"}>
         <div className="max-w-6xl mx-auto px-6 mb-8">
           <h2 className="text-xl font-medium text-black mb-2 text-center">What Users Say</h2>
           <p className="text-center text-gray-600 text-sm">Real feedback from App Store & Google Play</p>
@@ -958,16 +756,16 @@ export default function Home() {
       </section>
 
       {/* Apps Section */}
-      <section id="apps" className={`max-w-5xl mx-auto px-6 ${heroHidden ? 'pt-28' : 'pt-16'} pb-10 border-t border-gray-200 bg-gradient-to-b from-white to-gray-50`}>
-        <h2 className="text-2xl font-light text-black mb-12 border-l-4 border-black pl-3 uppercase tracking-wider">App Portfolio</h2>
+      <section id="apps" className={"max-w-5xl mx-auto px-6 pt-20 pb-16 border-t border-gray-200 scroll-mt-20"}>
+        <h2 className="text-3xl font-semibold tracking-tight text-black mb-10">Selected work</h2>
 
         {/* App Selector Cards - App Store Style */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           {/* Avid Card */}
           <button
             onClick={() => setExpandedApp(expandedApp === 'Avid' ? null : 'Avid')}
-            className={`bg-white backdrop-blur-xl border-2 rounded-2xl p-4 text-left transition-all duration-300 cursor-pointer hover:shadow-2xl hover:scale-105 hover:-translate-y-1 shadow-md ${
-              expandedApp === 'Avid' ? 'ring-2 ring-black shadow-2xl scale-105' : 'border-gray-300'
+            className={`bg-white border rounded-2xl p-4 text-left transition-colors duration-200 cursor-pointer ${
+              expandedApp === 'Avid' ? 'border-black' : 'border-gray-200 hover:border-gray-400'
             }`}
           >
             <div className="flex items-start gap-4">
@@ -979,7 +777,7 @@ export default function Home() {
                 className="rounded-xl flex-shrink-0"
               />
               <div className="flex-1 min-w-0">
-                <h3 className="text-base font-semibold text-black mb-1">Avid - Goal Tracker</h3>
+                <h3 className="text-base font-semibold text-black mb-1">Avid: Goal Tracker</h3>
                 <p className="text-xs text-gray-500 mb-2">Productivity</p>
                 <p className="text-xs text-gray-600 line-clamp-2">Track goals, build habits</p>
               </div>
@@ -989,8 +787,8 @@ export default function Home() {
           {/* SpeedDots Card */}
           <button
             onClick={() => setExpandedApp(expandedApp === 'SpeedDots' ? null : 'SpeedDots')}
-            className={`bg-white backdrop-blur-xl border-2 rounded-2xl p-4 text-left transition-all duration-300 cursor-pointer hover:shadow-2xl hover:scale-105 hover:-translate-y-1 shadow-md ${
-              expandedApp === 'SpeedDots' ? 'ring-2 ring-black shadow-2xl scale-105' : 'border-gray-300'
+            className={`bg-white border rounded-2xl p-4 text-left transition-colors duration-200 cursor-pointer ${
+              expandedApp === 'SpeedDots' ? 'border-black' : 'border-gray-200 hover:border-gray-400'
             }`}
           >
             <div className="flex items-start gap-4">
@@ -1002,7 +800,7 @@ export default function Home() {
                 className="rounded-xl flex-shrink-0"
               />
               <div className="flex-1 min-w-0">
-                <h3 className="text-base font-semibold text-black mb-1">SpeedDots - How fast are you ?</h3>
+                <h3 className="text-base font-semibold text-black mb-1">SpeedDots: How fast are you?</h3>
                 <p className="text-xs text-gray-500 mb-2">Gaming</p>
                 <p className="text-xs text-gray-600 line-clamp-2">The ultimate speed test</p>
               </div>
@@ -1012,8 +810,8 @@ export default function Home() {
           {/* DailyIntention Card */}
           <button
             onClick={() => setExpandedApp(expandedApp === 'DailyIntention' ? null : 'DailyIntention')}
-            className={`bg-white backdrop-blur-xl border-2 rounded-2xl p-4 text-left transition-all duration-300 cursor-pointer hover:shadow-2xl hover:scale-105 hover:-translate-y-1 shadow-md ${
-              expandedApp === 'DailyIntention' ? 'ring-2 ring-black shadow-2xl scale-105' : 'border-gray-300'
+            className={`bg-white border rounded-2xl p-4 text-left transition-colors duration-200 cursor-pointer ${
+              expandedApp === 'DailyIntention' ? 'border-black' : 'border-gray-200 hover:border-gray-400'
             }`}
           >
             <div className="flex items-start gap-4">
@@ -1026,7 +824,7 @@ export default function Home() {
               />
               <div className="flex-1 min-w-0">
                 <h3 className="text-base font-semibold text-black mb-1">DailyIntentions</h3>
-                <p className="text-xs text-gray-500 mb-2">Wellness - Lifestyle</p>
+                <p className="text-xs text-gray-500 mb-2">Wellness</p>
                 <p className="text-xs text-gray-600 line-clamp-2">Manifestation through Action</p>
               </div>
             </div>
@@ -1035,29 +833,16 @@ export default function Home() {
 
         {/* Detail View */}
         {expandedApp && (
-          <div className="bg-white/40 backdrop-blur-2xl border border-white/60 rounded-3xl p-6 shadow-xl">
+          <div className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8">
             {expandedApp === 'Avid' && (
               <div>
                 {/* Top: Title and Description - Full Width */}
                 <div className="mb-6">
-                  <h3 className="text-xl font-semibold text-black mb-2">Avid - Goal Tracker</h3>
+                  <h3 className="text-xl font-semibold text-black mb-2">Avid: Goal Tracker</h3>
                   <p className="text-sm text-gray-500 mb-4">Productivity • 6-8 weeks</p>
 
                   {/* Results Bar */}
-                  <div className="flex flex-wrap gap-4 mb-4">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl">⭐</span>
-                      <span className="text-sm font-semibold text-black">5.0 Rating</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl">💰</span>
-                      <span className="text-sm font-semibold text-black">Revenue Week 2</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl">🚀</span>
-                      <span className="text-sm font-semibold text-black">7 Weeks to Launch</span>
-                    </div>
-                  </div>
+                  <p className="text-sm font-medium text-black mb-4">5.0 Rating · Revenue Week 2 · 7 Weeks to Launch</p>
 
                   <p className="text-gray-600 leading-relaxed text-sm">
                     Minimalistic wellness and goal tracker helping users build sustainable healthy habits through daily to-dos, meal planning, and gamification with streaks and achievement badges.
@@ -1104,7 +889,7 @@ export default function Home() {
                       href="https://apps.apple.com/id/app/avid-goal-tracker/id6756402199"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-block px-6 py-3 bg-black text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition-colors"
+                      className="inline-block px-6 py-3 bg-black text-white text-sm font-medium rounded-full hover:bg-gray-800 transition-colors"
                     >
                       App Store
                     </a>
@@ -1129,24 +914,11 @@ export default function Home() {
               <div>
                 {/* Top: Title and Description - Full Width */}
                 <div className="mb-6">
-                  <h3 className="text-xl font-semibold text-black mb-2">SpeedDots - How fast are you ?</h3>
+                  <h3 className="text-xl font-semibold text-black mb-2">SpeedDots: How fast are you?</h3>
                   <p className="text-sm text-gray-500 mb-4">Gaming • 6-8 weeks</p>
 
                   {/* Results Bar */}
-                  <div className="flex flex-wrap gap-4 mb-4">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl">⭐</span>
-                      <span className="text-sm font-semibold text-black">5.0 Rating</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl">🎮</span>
-                      <span className="text-sm font-semibold text-black">iOS + Android</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl">🚀</span>
-                      <span className="text-sm font-semibold text-black">8 Weeks to Launch</span>
-                    </div>
-                  </div>
+                  <p className="text-sm font-medium text-black mb-4">5.0 Rating · iOS + Android · 8 Weeks to Launch</p>
 
                   <p className="text-gray-600 leading-relaxed text-sm">
                     Arcade game testing reaction speed with global competition. Players tap dots as fast as possible across multiple game modes.
@@ -1194,7 +966,7 @@ export default function Home() {
                         href="https://apps.apple.com/us/app/speeddots-how-fast-are-you/id6755077344"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-block px-6 py-3 bg-black text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition-colors"
+                        className="inline-block px-6 py-3 bg-black text-white text-sm font-medium rounded-full hover:bg-gray-800 transition-colors"
                       >
                         App Store
                       </a>
@@ -1202,7 +974,7 @@ export default function Home() {
                         href="https://play.google.com/store/apps/details?id=com.alexprv.speeddots"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-block px-6 py-3 border border-black text-black text-sm font-medium rounded-lg hover:bg-black hover:text-white transition-colors"
+                        className="inline-block px-6 py-3 border border-black text-black text-sm font-medium rounded-full hover:bg-black hover:text-white transition-colors"
                       >
                         Google Play
                       </a>
@@ -1231,20 +1003,7 @@ export default function Home() {
                   <p className="text-sm text-gray-500 mb-4">Wellness - Lifestyle • 6-8 weeks</p>
 
                   {/* Results Bar */}
-                  <div className="flex flex-wrap gap-4 mb-4">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl">⭐</span>
-                      <span className="text-sm font-semibold text-black">5.0 Rating</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl">📱</span>
-                      <span className="text-sm font-semibold text-black">iOS + Android</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl">🚀</span>
-                      <span className="text-sm font-semibold text-black">7 Weeks to Launch</span>
-                    </div>
-                  </div>
+                  <p className="text-sm font-medium text-black mb-4">5.0 Rating · iOS + Android · 7 Weeks to Launch</p>
 
                   <p className="text-gray-600 leading-relaxed text-sm">
                     Manifestation and intention-setting app helping users align daily actions with long-term goals through guided prompts and journaling.
@@ -1292,7 +1051,7 @@ export default function Home() {
                         href="https://apps.apple.com/us/app/dailyintentions/id6754063190"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-block px-6 py-3 bg-black text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition-colors"
+                        className="inline-block px-6 py-3 bg-black text-white text-sm font-medium rounded-full hover:bg-gray-800 transition-colors"
                       >
                         App Store
                       </a>
@@ -1300,7 +1059,7 @@ export default function Home() {
                         href="https://play.google.com/store/apps/details?id=com.alexprv.dailyintentions"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-block px-6 py-3 border border-black text-black text-sm font-medium rounded-lg hover:bg-black hover:text-white transition-colors"
+                        className="inline-block px-6 py-3 border border-black text-black text-sm font-medium rounded-full hover:bg-black hover:text-white transition-colors"
                       >
                         Google Play
                       </a>
@@ -1326,7 +1085,7 @@ export default function Home() {
 
       {/* Services Section */}
       <section id="services" className="max-w-5xl mx-auto px-6 py-16 border-t border-gray-200 bg-gradient-to-b from-white to-gray-50">
-        <h2 className="text-2xl font-light text-black mb-6 border-l-4 border-black pl-3 uppercase tracking-wider">Our approach</h2>
+        <h2 className="text-3xl font-semibold tracking-tight text-black mb-6">How we work</h2>
         <p className="text-gray-600 leading-relaxed mb-12 max-w-3xl text-sm">
           ElexCreatives is a product studio that partners with founders to design, build, and launch mobile apps that users love. From first concept to App Store launch, we handle design, development, and deployment — so you can focus on your vision.
         </p>
@@ -1335,143 +1094,79 @@ export default function Home() {
         <div className="mb-12">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {/* Card 1: Idea */}
-            <div className="bg-white/40 backdrop-blur-2xl border border-white/60 rounded-3xl p-5 shadow-lg hover:shadow-xl transition-all duration-300">
-              <h3 className="text-sm font-semibold text-black mb-2 border-b border-gray-200 pb-2">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6">
+              <h3 className="text-base font-semibold text-black mb-2">
                 Have an app idea?
               </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-sm text-gray-600 leading-relaxed">
                 No technical background needed. We translate your vision into a fully functional app.
               </p>
             </div>
 
             {/* Card 2: Fixed Price */}
-            <div className="bg-white/40 backdrop-blur-2xl border border-white/60 rounded-3xl p-5 shadow-lg hover:shadow-xl transition-all duration-300">
-              <h3 className="text-sm font-semibold text-black mb-2 border-b border-gray-200 pb-2">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6">
+              <h3 className="text-base font-semibold text-black mb-2">
                 Fixed price, no surprises
               </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-sm text-gray-600 leading-relaxed">
                 Transparent pricing from day one. No unpredictable hourly rates or hidden costs.
               </p>
             </div>
 
             {/* Card 3: Design + Dev */}
-            <div className="bg-white/40 backdrop-blur-2xl border border-white/60 rounded-3xl p-5 shadow-lg hover:shadow-xl transition-all duration-300">
-              <h3 className="text-sm font-semibold text-black mb-2 border-b border-gray-200 pb-2">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6">
+              <h3 className="text-base font-semibold text-black mb-2">
                 Design + Development
               </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-sm text-gray-600 leading-relaxed">
                 No need to coordinate multiple teams. We handle both beautiful design and solid code.
               </p>
             </div>
 
             {/* Card 4: Timeline */}
-            <div className="bg-white/40 backdrop-blur-2xl border border-white/60 rounded-3xl p-5 shadow-lg hover:shadow-xl transition-all duration-300">
-              <h3 className="text-sm font-semibold text-black mb-2 border-b border-gray-200 pb-2">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6">
+              <h3 className="text-base font-semibold text-black mb-2">
                 Weeks, not months
               </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-sm text-gray-600 leading-relaxed">
                 Traditional agencies take forever. We deliver production-ready apps in 8 weeks or less.
               </p>
             </div>
 
             {/* Card 5: Full Cycle */}
-            <div className="bg-white/40 backdrop-blur-2xl border border-white/60 rounded-3xl p-5 shadow-lg hover:shadow-xl transition-all duration-300">
-              <h3 className="text-sm font-semibold text-black mb-2 border-b border-gray-200 pb-2">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6">
+              <h3 className="text-base font-semibold text-black mb-2">
                 Full cycle execution
               </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-sm text-gray-600 leading-relaxed">
                 From brand identity to App Store launch. We handle every step of the journey.
               </p>
             </div>
 
             {/* Card 6: Iteration */}
-            <div className="bg-white/40 backdrop-blur-2xl border border-white/60 rounded-3xl p-5 shadow-lg hover:shadow-xl transition-all duration-300">
-              <h3 className="text-sm font-semibold text-black mb-2 border-b border-gray-200 pb-2">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6">
+              <h3 className="text-base font-semibold text-black mb-2">
                 Unlimited revisions
               </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-sm text-gray-600 leading-relaxed">
                 We iterate until you're satisfied. Your success is our priority.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Tech Stack */}
-        <div className="mt-10 text-center">
-          <p className="text-gray-600 leading-relaxed mb-8 max-w-2xl mx-auto text-sm">
-            We use a tech stack to build cross-platform apps that scale.
-          </p>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
-            <a href="https://reactnative.dev/" target="_blank" rel="noopener noreferrer" className="group">
-              <div className="w-20 h-20 md:w-24 md:h-24 bg-white/60 backdrop-blur-xl border border-gray-200/50 rounded-2xl p-2 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-2xl shadow-lg cursor-pointer">
-                <Image
-                  src="/icons/Tools/ReactNative.png"
-                  alt="React Native"
-                  width={96}
-                  height={96}
-                  className="w-full h-full object-contain"
-                />
-              </div>
-            </a>
-            <a href="https://expo.dev" target="_blank" rel="noopener noreferrer" className="group">
-              <div className="w-20 h-20 md:w-24 md:h-24 bg-white/60 backdrop-blur-xl border border-gray-200/50 rounded-2xl p-2 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-2xl shadow-lg cursor-pointer">
-                <Image
-                  src="/icons/Tools/Expo.png"
-                  alt="Expo"
-                  width={96}
-                  height={96}
-                  className="w-full h-full object-contain"
-                />
-              </div>
-            </a>
-            <a href="https://firebase.google.com/" target="_blank" rel="noopener noreferrer" className="group">
-              <div className="w-20 h-20 md:w-24 md:h-24 bg-black border border-gray-200/50 rounded-2xl p-2 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-2xl shadow-lg cursor-pointer">
-                <Image
-                  src="/icons/Tools/Firebase (2).png"
-                  alt="Firebase"
-                  width={96}
-                  height={96}
-                  className="w-full h-full object-contain"
-                />
-              </div>
-            </a>
-            <a href="https://www.revenuecat.com/" target="_blank" rel="noopener noreferrer" className="group">
-              <div className="w-20 h-20 md:w-24 md:h-24 bg-white/60 backdrop-blur-xl border border-gray-200/50 rounded-2xl p-2 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-2xl shadow-lg cursor-pointer">
-                <Image
-                  src="/icons/Tools/RevenueCat.png"
-                  alt="RevenueCat"
-                  width={96}
-                  height={96}
-                  className="w-full h-full object-contain"
-                />
-              </div>
-            </a>
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" className="group">
-              <div className="w-20 h-20 md:w-24 md:h-24 bg-white/60 backdrop-blur-xl border border-gray-200/50 rounded-2xl p-2 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-2xl shadow-lg cursor-pointer">
-                <Image
-                  src="/icons/Tools/GitHub_Logo.png"
-                  alt="GitHub"
-                  width={96}
-                  height={96}
-                  className="w-full h-full object-contain"
-                />
-              </div>
-            </a>
-            <div className="group">
-              <div className="w-20 h-20 md:w-24 md:h-24 bg-white/60 backdrop-blur-xl border border-gray-200/50 rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-2xl shadow-lg">
-                <span className="text-3xl md:text-4xl font-bold text-gray-400">...</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* Tools */}
+        <p className="mt-10 text-sm text-gray-500">
+          Built with React Native, Expo, TypeScript, Firebase and RevenueCat, so one codebase ships to both iOS and Android.
+        </p>
 
         <div className="border-t border-gray-200 mt-16 pt-12">
-          <h2 className="text-2xl font-light text-black mb-8 border-l-4 border-black pl-3 uppercase tracking-wider">Our services</h2>
+          <h2 className="text-3xl font-semibold tracking-tight text-black mb-8">Services</h2>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
           {/* Service 1: Turn-key Development */}
-          <div className="bg-white backdrop-blur-xl border-2 border-gray-300 rounded-3xl p-6 shadow-md hover:shadow-2xl hover:scale-105 hover:-translate-y-1 transition-all duration-300">
+          <div className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8">
             <h3 className="text-lg font-medium text-black mb-3">Turn-key Development</h3>
             <p className="text-gray-600 mb-4 leading-relaxed text-sm">
               From idea to App Store delivery. We handle the complete journey—brand identity, logo design,
@@ -1517,7 +1212,7 @@ export default function Home() {
           </div>
 
           {/* Service 2: Code Review & Revamp */}
-          <div className="bg-white backdrop-blur-xl border-2 border-gray-300 rounded-3xl p-6 shadow-md hover:shadow-2xl hover:scale-105 hover:-translate-y-1 transition-all duration-300">
+          <div className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8">
             <h3 className="text-lg font-medium text-black mb-3">Code Review & Revamp</h3>
             <p className="text-gray-600 mb-4 leading-relaxed text-sm">
               Already have a React Native app? We audit your codebase, identify issues, and revamp it
@@ -1560,7 +1255,7 @@ export default function Home() {
         <div className="mt-12 text-center">
           <Link
             href="/services/mobile-app-development-for-startups"
-            className="inline-block bg-black text-white px-8 py-4 rounded-xl hover:bg-gray-800 transition-all duration-300 font-medium shadow-lg hover:shadow-xl hover:scale-105"
+            className="inline-block bg-black text-white px-7 py-3.5 rounded-full hover:bg-gray-800 transition-colors font-medium text-sm"
           >
             Learn More About Our Process →
           </Link>
@@ -1569,7 +1264,7 @@ export default function Home() {
 
       {/* About Section */}
       <section id="about" className="max-w-5xl mx-auto px-6 py-16 border-t border-gray-200">
-        <h2 className="text-2xl font-light text-black mb-12 border-l-4 border-black pl-3 uppercase tracking-wider">About</h2>
+        <h2 className="text-3xl font-semibold tracking-tight text-black mb-10">About</h2>
 
         <div className="max-w-2xl">
           <p className="text-gray-600 leading-relaxed mb-4 text-sm">
@@ -1592,13 +1287,13 @@ export default function Home() {
 
       {/* Blog/Resources Section */}
       <section className="max-w-5xl mx-auto px-6 py-16 border-t border-gray-200 bg-gradient-to-b from-gray-50 to-white">
-        <h2 className="text-2xl font-light text-black mb-6 border-l-4 border-black pl-3 uppercase tracking-wider">Resources</h2>
+        <h2 className="text-3xl font-semibold tracking-tight text-black mb-6">Resources</h2>
         <p className="text-gray-600 leading-relaxed mb-8 max-w-3xl text-sm">
           Learn about mobile app development, React Native, and startup best practices from our blog.
         </p>
         <Link
           href="/blog"
-          className="inline-block bg-white border-2 border-black text-black px-8 py-4 rounded-xl hover:bg-black hover:text-white transition-all duration-300 font-medium shadow-lg hover:shadow-xl hover:scale-105"
+          className="inline-block bg-white border border-black text-black px-7 py-3.5 rounded-full hover:bg-black hover:text-white transition-colors font-medium text-sm"
         >
           Read Our Blog →
         </Link>
@@ -1606,7 +1301,7 @@ export default function Home() {
 
       {/* Contact Section */}
       <section id="contact" className="max-w-5xl mx-auto px-6 py-16 border-t border-gray-200">
-        <h2 className="text-2xl font-light text-black mb-12 border-l-4 border-black pl-3 uppercase tracking-wider">Contact</h2>
+        <h2 className="text-3xl font-semibold tracking-tight text-black mb-10">Contact</h2>
 
         <div className="grid md:grid-cols-2 gap-10">
           <div>
@@ -1639,7 +1334,7 @@ export default function Home() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 text-black focus:border-black focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-lg border border-gray-300 text-black focus:border-black focus:outline-none transition-colors"
                   placeholder="Your name"
                 />
               </div>
@@ -1654,7 +1349,7 @@ export default function Home() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 text-black focus:border-black focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-lg border border-gray-300 text-black focus:border-black focus:outline-none transition-colors"
                   placeholder="your@email.com"
                 />
               </div>
@@ -1670,7 +1365,7 @@ export default function Home() {
                 value={formData.projectType}
                 onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                 required
-                className="w-full px-4 py-3 border border-gray-300 text-black focus:border-black focus:outline-none transition-colors bg-white"
+                className="w-full px-4 py-3 rounded-lg border border-gray-300 text-black focus:border-black focus:outline-none transition-colors bg-white"
               >
                 <option value="">Select a service</option>
                 <option value="New App Development">New App Development</option>
@@ -1689,7 +1384,7 @@ export default function Home() {
                 id="timeline"
                 value={formData.timeline}
                 onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                className="w-full px-4 py-3 border border-gray-300 text-black focus:border-black focus:outline-none transition-colors bg-white"
+                className="w-full px-4 py-3 rounded-lg border border-gray-300 text-black focus:border-black focus:outline-none transition-colors bg-white"
               >
                 <option value="">Flexible</option>
                 <option value="1-2 months">1-2 months</option>
@@ -1710,7 +1405,7 @@ export default function Home() {
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 required
                 rows={5}
-                className="w-full px-4 py-3 border border-gray-300 text-black focus:border-black focus:outline-none transition-colors resize-none"
+                className="w-full px-4 py-3 rounded-lg border border-gray-300 text-black focus:border-black focus:outline-none transition-colors resize-none"
                 placeholder="Describe your app idea, current challenges, or what you're looking to build..."
               />
             </div>
@@ -1718,9 +1413,9 @@ export default function Home() {
             <button
               type="submit"
               disabled={formStatus === "sending"}
-              className="w-full px-6 py-4 bg-black text-white text-sm font-medium hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full px-6 py-4 rounded-full bg-black text-white text-sm font-medium hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {formStatus === "sending" ? "Sending..." : formStatus === "sent" ? "Sent ✓" : formStatus === "error" ? "Try Again" : "Send Project Details"}
+              {formStatus === "sending" ? "Sending..." : formStatus === "sent" ? "Sent" : formStatus === "error" ? "Try Again" : "Send Project Details"}
             </button>
 
             <p className="text-xs text-gray-500 text-center">
@@ -1734,7 +1429,7 @@ export default function Home() {
       <footer className="border-t border-gray-200">
         <div className="max-w-5xl mx-auto px-6 py-12">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-            <p className="text-sm text-gray-400">© 2025 Elex Creatives</p>
+            <p className="text-sm text-gray-400">© {new Date().getFullYear()} Elex Creatives</p>
             <a
               href="https://www.linkedin.com/company/elexcreatives/"
               target="_blank"
