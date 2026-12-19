@@ -618,77 +618,40 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Animated Glass Icons - Second on mobile, first on desktop */}
+            {/* Floating App Icons - Second on mobile, first on desktop */}
             <div className="relative h-64 lg:h-[600px] flex items-center justify-center w-full order-2 lg:order-1 mt-8 lg:mt-0">
-              {/* Floating App Icon 1 - DailyIntentions (Medium) */}
-              <div className="absolute top-8 left-8 lg:top-20 lg:left-10 animate-float" style={{ animationDelay: '0s' }}>
-                <div className="w-16 h-16 lg:w-24 lg:h-24 rounded-2xl lg:rounded-3xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-2xl flex items-center justify-center transform hover:scale-110 transition-transform duration-300">
-                  <Image
-                    src="/icons/DailyIntentions_appIcon_android.png"
-                    alt="DailyIntentions"
-                    width={80}
-                    height={80}
-                    className="rounded-xl lg:rounded-2xl w-14 h-14 lg:w-20 lg:h-20"
-                  />
-                </div>
+              {/* DailyIntentions */}
+              <div className="absolute top-6 left-8 lg:top-24 lg:left-12 animate-float" style={{ animationDuration: '7s', animationDelay: '0s' }}>
+                <Image
+                  src="/icons/DailyIntentions_appIcon_android.png"
+                  alt="DailyIntentions"
+                  width={112}
+                  height={112}
+                  className="w-20 h-20 lg:w-28 lg:h-28 rounded-[22%] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.25)]"
+                />
               </div>
 
-              {/* Floating App Icon 2 - SpeedDots (Largest) */}
-              <div className="absolute top-6 right-8 lg:top-40 lg:right-16 animate-float" style={{ animationDelay: '1s' }}>
-                <div className="w-20 h-20 lg:w-32 lg:h-32 rounded-2xl lg:rounded-3xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-2xl flex items-center justify-center transform hover:scale-110 transition-transform duration-300">
-                  <Image
-                    src="/icons/SpeedDots logo 1024x1024.png"
-                    alt="SpeedDots"
-                    width={96}
-                    height={96}
-                    className="rounded-xl lg:rounded-2xl w-16 h-16 lg:w-28 lg:h-28"
-                  />
-                </div>
+              {/* SpeedDots */}
+              <div className="absolute top-10 right-8 lg:top-40 lg:right-16 animate-float" style={{ animationDuration: '8.5s', animationDelay: '-2s' }}>
+                <Image
+                  src="/icons/SpeedDots logo 1024x1024.png"
+                  alt="SpeedDots"
+                  width={144}
+                  height={144}
+                  className="w-24 h-24 lg:w-36 lg:h-36 rounded-[22%] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.25)]"
+                />
               </div>
 
-              {/* Floating App Icon 3 - Avid (Large) */}
-              <div className="absolute bottom-8 left-12 lg:bottom-32 lg:left-20 animate-float" style={{ animationDelay: '2s' }}>
-                <div className="w-18 h-18 lg:w-28 lg:h-28 rounded-2xl lg:rounded-3xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-2xl flex items-center justify-center transform hover:scale-110 transition-transform duration-300">
-                  <Image
-                    src="/icons/Avid Icon.png"
-                    alt="Avid"
-                    width={112}
-                    height={112}
-                    className="rounded-xl lg:rounded-2xl w-16 h-16 lg:w-24 lg:h-24"
-                  />
-                </div>
+              {/* Avid */}
+              <div className="absolute bottom-4 left-1/3 lg:bottom-28 lg:left-1/4 animate-float" style={{ animationDuration: '9.5s', animationDelay: '-4s' }}>
+                <Image
+                  src="/icons/Avid Icon.png"
+                  alt="Avid"
+                  width={128}
+                  height={128}
+                  className="w-20 h-20 lg:w-32 lg:h-32 rounded-[22%] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.25)]"
+                />
               </div>
-
-              {/* Floating App Icon 4 - App Store (Small) */}
-              <div className="absolute top-28 left-1/2 -translate-x-1/2 lg:top-60 lg:left-20 lg:translate-x-0 animate-float" style={{ animationDelay: '3s' }}>
-                <div className="w-12 h-12 lg:w-16 lg:h-16 rounded-xl lg:rounded-2xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-2xl flex items-center justify-center transform hover:scale-110 transition-transform duration-300">
-                  <Image
-                    src="/icons/AppleStore-icon.png"
-                    alt="App Store"
-                    width={64}
-                    height={64}
-                    className="rounded-lg lg:rounded-xl w-10 h-10 lg:w-14 lg:h-14"
-                  />
-                </div>
-              </div>
-
-              {/* Floating App Icon 5 - Play Store (Small) */}
-              <div className="absolute bottom-6 right-10 lg:bottom-40 lg:right-20 animate-float" style={{ animationDelay: '4s' }}>
-                <div className="w-12 h-12 lg:w-16 lg:h-16 rounded-xl lg:rounded-2xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-2xl flex items-center justify-center transform hover:scale-110 transition-transform duration-300">
-                  <Image
-                    src="/icons/PlayStore.png"
-                    alt="Play Store"
-                    width={64}
-                    height={64}
-                    className="rounded-lg lg:rounded-xl w-10 h-10 lg:w-14 lg:h-14"
-                  />
-                </div>
-              </div>
-
-              {/* Floating Decorative Orbs */}
-              <div className="absolute top-20 right-1/4 lg:top-10 lg:right-32 w-8 h-8 lg:w-16 lg:h-16 rounded-full bg-gradient-to-br from-blue-400/30 to-purple-400/30 backdrop-blur-xl animate-float-slow" style={{ animationDelay: '0.5s' }}></div>
-              <div className="absolute bottom-20 right-1/3 lg:bottom-20 lg:right-8 w-10 h-10 lg:w-20 lg:h-20 rounded-full bg-gradient-to-br from-pink-400/30 to-orange-400/30 backdrop-blur-xl animate-float-slow" style={{ animationDelay: '1.5s' }}></div>
-              <div className="absolute top-1/2 left-1/3 lg:translate-x-0 lg:left-32 w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-gradient-to-br from-green-400/30 to-teal-400/30 backdrop-blur-xl animate-float-slow" style={{ animationDelay: '2.5s' }}></div>
             </div>
           </div>
         </div>
