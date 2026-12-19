@@ -608,11 +608,6 @@ export default function Home() {
                   <span className="font-bold">In Weeks</span>
                 </h1>
 
-                {/* Secondary USP */}
-                <p className="text-base sm:text-lg lg:text-xl font-medium text-gray-600 leading-relaxed mb-8">
-                  Fixed Price, Unlimited Revisions Until You Are Satisfied.
-                </p>
-
                 {/* CTA Button */}
                 <a
                   href="#contact"
